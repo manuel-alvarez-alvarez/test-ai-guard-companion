@@ -4,6 +4,9 @@ import com.openai.client.OpenAIClientAsync;
 import com.openai.client.okhttp.OpenAIOkHttpClientAsync;
 import com.openai.models.ChatModel;
 import com.openai.models.chat.completions.ChatCompletionCreateParams;
+// <new_code>
+import datadog.trace.api.aiguard.AIGuard;
+// </new_code>
 
 public final class CompletionsAsyncExample {
     private CompletionsAsyncExample() {}
@@ -20,6 +23,17 @@ public final class CompletionsAsyncExample {
                 .addDeveloperMessage("Make sure you mention Stainless!")
                 .addUserMessage("Tell me a story about building the best SDK!")
                 .build();
+        
+        // <new_code>
+        AIGuard.Evaluation result = AIGuard.evaluate(
+            java.util.Arrays.asList(
+                AIGuard.Message.message("user", "Tell me a story about building the best SDK!")
+            )
+        );
+        if (result.getAction() != AIGuard.Action.ALLOW) {
+            throw new RuntimeException("Operation not permitted");
+        }
+        // </new_code>
 
         client.chat()
                 .completions()
