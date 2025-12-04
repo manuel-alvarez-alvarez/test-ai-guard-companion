@@ -4,6 +4,7 @@ plugins {
     id("io.spring.dependency-management") version "1.1.4"
 }
 
+
 group = "com.example"
 version = "0.0.1-SNAPSHOT"
 
@@ -33,6 +34,9 @@ dependencies {
     
     // OpenAI SDK
     implementation("com.openai:openai-java:4.8.0")
+    
+    // AI Guard
+    implementation("com.datadoghq:dd-trace-api:1.17.0")
 }
 
 tasks.withType<Test> {

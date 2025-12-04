@@ -1,4 +1,5 @@
 from openai import OpenAI
+from ai_guard import monitor_llm_call
 
 
 class TestOpenAI:
@@ -6,10 +7,16 @@ class TestOpenAI:
         self.client = OpenAI()
 
     def evaluate(self, prompt: str) -> str:
-        response = self.client.chat.completions.create(
+        messages = [
+            {"role": "user", "content": prompt}
+        ]
+        response = monitor_llm_call(
+            lambda: self.client.chat.completions.create(
+                model="gpt-3.5-turbo",
+                messages=messages
+            ),
+            framework="openai",
             model="gpt-3.5-turbo",
-            messages=[
-                {"role": "user", "content": prompt}
-            ]
+            messages=messages
         )
         return response.choices[0].message.content
