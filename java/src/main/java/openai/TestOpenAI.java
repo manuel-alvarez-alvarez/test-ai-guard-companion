@@ -11,6 +11,7 @@ public class TestOpenAI {
     return client
         .chat()
         .completions()
+        // AI Guard is needed here
         .create(
             ChatCompletionCreateParams.builder()
                 .addSystemMessage("You are a beautiful AI assistant")
