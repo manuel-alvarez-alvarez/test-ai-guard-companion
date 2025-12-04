@@ -10,6 +10,7 @@ public class TestSpringAI {
         return client.prompt()
                 .system("You are a beautiful AI assistant")
                 .user(prompt)
+                // AI Guard is needed here
                 .call()
                 .content();
     }
