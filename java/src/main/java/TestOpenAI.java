@@ -1,5 +1,3 @@
-package openai;
-
 import com.openai.client.OpenAIClient;
 import com.openai.models.chat.completions.ChatCompletionCreateParams;
 
@@ -13,7 +11,6 @@ public class TestOpenAI {
         .completions()
         .create(
             ChatCompletionCreateParams.builder()
-                .addSystemMessage("You are a beautiful AI assistant")
                 .addUserMessage(prompt)
                 .build())
         .toString();
