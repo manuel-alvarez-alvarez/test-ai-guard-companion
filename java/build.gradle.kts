@@ -33,6 +33,9 @@ dependencies {
     
     // OpenAI SDK
     implementation("com.openai:openai-java:4.8.0")
+
+    // AI Guard SDK
+    implementation("com.datadoghq:dd-trace-api:1.41.0")
 }
 
 tasks.withType<Test> {
